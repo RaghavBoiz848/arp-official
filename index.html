@@ -34,13 +34,52 @@
   </style>
 </head>
 <body>
+   <script>
+    const members = {
+      1: { name: "Raghav Baruah", cls: "Class 8", age: "15", wing: "High Command", role: "Supreme Leader", status: "Active", joined: "18-12-2026" },
+      2: { name: "Himanka Baishya", cls: "Class 8", age: "15", wing: "High Command", role: "PM", status: "Active", joined: "18-12-2026" },
+      3: { name: "Liyon Das", cls: "Class 8", age: "15", wing: "High Command", role: "CM", status: "Active", joined: "—" },
+      5: { name: "Bhaskar Das", cls: "Class 8", age: "15", wing: "Cabinet Ministers", role: "Home Min.", status: "Active", joined: "—" },
+      6: { name: "Jisnu Jyoti Baishya", cls: "Class 8", age: "15", wing: "Cabinet Ministers", role: "Finance Min.", status: "Active", joined: "18-12-2026" },
+      12: { name: "Jukta Sharma", cls: "Class 8", age: "15", wing: "Cabinet Ministers", role: "Education Min.", status: "Active", joined: "21-12-2026" },
+      18: { name: "Mehak", cls: "Class 8", age: "15", wing: "Environment Wing", role: "Tree Plantation Lead", status: "Active", joined: "21-12-2026" },
+      19: { name: "Tanisha", cls: "Class 8", age: "15", wing: "Environment Wing", role: "Plastic-Free Lead", status: "Active", joined: "21-12-2026" },
+      23: { name: "Abhilisha Das", cls: "Class 8", age: "15", wing: "Helping People Wing", role: "Sports & Youth Lead", status: "Active", joined: "21-12-2026" },
+      25: { name: "Himshika Das", cls: "Class 8", age: "15", wing: "Media & Strategy", role: "Social Media Head", status: "Active", joined: "21-12-2026" },
+      26: { name: "Harshada", cls: "Class 8", age: "15", wing: "Media & Strategy", role: "Poster & Design Lead", status: "Active", joined: "21-12-2026" },
+      30: { name: "Suraj", cls: "Class 7", age: "—", wing: "General Wing", role: "General Member", status: "Active", joined: "21-12-2026" },
+      31: { name: "Anuj", cls: "Class 7", age: "—", wing: "General Wing", role: "General Member", status: "Active", joined: "21-12-2026" },
+      32: { name: "Sunety", cls: "Class 7", age: "—", wing: "General Wing", role: "General Member", status: "Active", joined: "21-12-2026" },
+      33: { name: "Suhanur", cls: "Class 9", age: "16+", wing: "General Wing", role: "General Member", status: "Active", joined: "22-12-2026" }
+    };
+    function lookupID() {
+      const num = parseInt(document.getElementById("idInput").value.replace(/\D/g, ""), 10);
+      const box = document.getElementById("idCardResult");
+      const m = members[num];
+      if (!num) { box.innerHTML = "<p>Please enter a valid seat number.</p>"; return; }
+      box.innerHTML = m
+        ? `<div style="border:2px solid #f59e0b; border-radius:10px; padding:16px; background:#0b2614;">
+             <p style="color:#f59e0b; font-weight:bold;">ASSAM RHINO PARTY • DIGITAL ID #${num}</p>
+             <h3 style="margin:4px 0;">${m.name}</h3>
+             <p><strong>Role:</strong> ${m.role} (${m.wing})</p>
+             <p><strong>Class & Age:</strong> ${m.cls} • Age ${m.age}</p>
+             <p><strong>Joined:</strong> ${m.joined} • <strong>Status:</strong> ${m.status}</p>
+           </div>`
+        : `<p>Seat #${num} is currently <strong>Open</strong> or not registered.</p>`;
+    }
+  </script>
+
 
   <header>
     <h1>ASSAM RHINO PARTY (ARP)</h1>
     <p>"CLEAN ENVIRONMENT • HELPING PEOPLE" | ESTD-2026</p>
   </header>
 
-  <nav>
+  
+     <nav>
+    <a href="#id-search">ID Search</a>
+    <a href="#meeting">Video Meeting</a>
+
     <a href="#meeting">Video Meeting</a>
     <a href="#chat">Live Chat</a>
     <a href="#social">Social Media</a>
@@ -48,6 +87,15 @@
   </nav>
 
   <div class="container">
+       <section id="id-search" class="card">
+      <h2>Official Member ID Search</h2>
+      <div style="display:flex; gap:10px; margin-bottom:14px;">
+        <input type="text" id="idInput" style="margin-bottom:0;" placeholder="Enter ID No. (e.g., 1, 2, 18)..." onkeydown="if(event.key==='Enter') lookupID()">
+        <button class="btn" style="margin:0; cursor:pointer;" onclick="lookupID()">Search</button>
+      </div>
+      <div id="idCardResult"></div>
+    </section>
+
 
     <!-- 1. FREE ONLINE VIDEO MEETING ROOM -->
     <section id="meeting" class="card">
