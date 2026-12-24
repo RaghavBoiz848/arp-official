@@ -1,7 +1,10 @@
 {
+  "id": "/arp-official/",
   "name": "Assam Rhino Party (ARP)",
   "short_name": "ARP Official",
+  "description": "Official portal of the Assam Rhino Party (ARP). Motto: Clean Environment, Helping People. Check member IDs, leadership roster, and join live meetings.",
   "start_url": "/arp-official/",
+  "scope": "/arp-official/",
   "display": "standalone",
   "background_color": "#0c1710",
   "theme_color": "#143d22",
@@ -9,7 +12,8 @@
     {
       "src": "logo.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
