@@ -1,0 +1,15 @@
+{
+  "name": "Assam Rhino Party (ARP)",
+  "short_name": "ARP Official",
+  "start_url": "/arp-official/",
+  "display": "standalone",
+  "background_color": "#0c1710",
+  "theme_color": "#143d22",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
